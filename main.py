@@ -31,6 +31,9 @@ class Player(GameSprite):
 WIN_H = 500
 WIN_W = 700
 
+d_x = 4
+d_y = -4
+
 player_l = Player('racket.png', 25, 0, 39/2, 136/2, 5)
 player_r = Player('racket.png', 650, 0, 39/2, 136/2, 5)
 ball = GameSprite('tenis_ball.png', 325, 250, 50, 50, 3 )
@@ -54,6 +57,14 @@ while game:
         player_r.reset()
         player_r.update()
         ball.reset()
+
+        ball.rect.x += d_x
+        ball.rect.y += d_y
+        if ball.rect.y >= WIN_H-50:
+           d_y *= -1
+        if ball.rect.y <= 0:
+            d_y *= -1
+        
 
     for e in event.get():
         if e.type == QUIT:
