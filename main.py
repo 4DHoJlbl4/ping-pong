@@ -10,32 +10,30 @@ WHITE = (255, 255, 255)
 RED = (255, 0, 0)
 LAVAND = (230, 230, 250)
 
-# class GameSprite(sprite.Sprite):
-#     def __init__(self, player_image, player_x, player_y, player_w, player_h, player_speed):
-#         super().__init__()
-#         self.image = transform.scale(image.load(player_image), (player_w, player_h))
-#         self.speed = player_speed
-#         self.rect = self.image.get_rect()
-#         self.rect.x = player_x
-#         self.rect.y = player_y
-#     def reset(self):
-#         window.blit(self.image, (self.rect.x, self.rect.y))
+class GameSprite(sprite.Sprite):
+    def __init__(self, player_image, player_x, player_y, player_w, player_h, player_speed):
+        super().__init__()
+        self.image = transform.scale(image.load(player_image), (player_w, player_h))
+        self.speed = player_speed
+        self.rect = self.image.get_rect()
+        self.rect.x = player_x
+        self.rect.y = player_y
+    def reset(self):
+        window.blit(self.image, (self.rect.x, self.rect.y))
 
-# class Player(GameSprite):
-#     def update(self):
-#         keys_pressed = key.get_pressed()
-#         if keys_pressed[K_a] and self.rect.x > 7:
-#             self.rect.x -= self.speed
-#         if keys_pressed[K_d] and self.rect.x < 620:
-#             self.rect.x += self.speed
-
-#     def fire(self):
-#         bullet = Bullet('bullet.png', self.rect.centerx, self.rect.top, 640/40, 1280/40, -5)
-#         bullets.add(bullet)
+class Player(GameSprite):
+    def update_l(self):
+        keys_pressed = key.get_pressed()
+        
+    def update_r(self):
+        keys = key.get_pressed()
 
 WIN_H = 500
 WIN_W = 700
 
+player_l = Player('racket.png', 25, 0, 39/2, 136/2, 5)
+player_r = Player('racket.png', 650, 0, 39/2, 136/2, 5)
+ball = GameSprite('tenis_ball.png', 325, 250, 50, 50, 3 )
 
 window = display.set_mode((WIN_W, WIN_H))
 display.set_caption('Пинг-понг')
@@ -51,7 +49,11 @@ finish = False
 while game:
     window.fill(LAVAND)
     if not finish:
-        pass
+        player_l.reset()
+        player_l.update()
+        player_r.reset()
+        player_r.update()
+        ball.reset()
 
     for e in event.get():
         if e.type == QUIT:
