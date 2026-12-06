@@ -24,9 +24,19 @@ class GameSprite(sprite.Sprite):
 class Player(GameSprite):
     def update_l(self):
         keys_pressed = key.get_pressed()
+        if keys_pressed[K_w] and self.rect.y >= 5:
+            self.rect.y -= self.speed
+        if keys_pressed[K_s] and self.rect.y <= WIN_H-72:
+            self.rect.y += self.speed
+        
         
     def update_r(self):
         keys = key.get_pressed()
+        if keys[K_i] and self.rect.y >= 5:
+            self.rect.y -= self.speed
+        if keys[K_k] and self.rect.y <= WIN_H-72:
+            self.rect.y += self.speed
+
 
 WIN_H = 500
 WIN_W = 700
@@ -53,18 +63,19 @@ while game:
     window.fill(LAVAND)
     if not finish:
         player_l.reset()
-        player_l.update()
+        player_l.update_l()
         player_r.reset()
-        player_r.update()
+        player_r.update_r()
         ball.reset()
 
         ball.rect.x += d_x
         ball.rect.y += d_y
         if ball.rect.y >= WIN_H-50:
-           d_y *= -1
+            d_y *= -1
         if ball.rect.y <= 0:
             d_y *= -1
-        
+        if sprite.collide_rect(ball, player_r) or sprite.collide_rect(ball, player_l):
+            d_x *= -1
 
     for e in event.get():
         if e.type == QUIT:
