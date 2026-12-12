@@ -54,7 +54,8 @@ clock = time.Clock()
 FPS = 60
 
 win = font.Font(None, 64).render('ПОБЕДКА', 1, GREEN)
-loser = font.Font(None, 64).render('Проиграл', 1, RED)
+lose_left = font.Font(None, 64).render('Правый GG', 1, RED)
+lose_right = font.Font(None, 64).render('Левый GG', 1, RED)
 
 game = True
 finish = False
@@ -78,7 +79,11 @@ while game:
             d_x *= -1
 
         if ball.rect.x <= 0:
-            window.blit(loser, (250, 250))
+            window.blit(lose_left, (250, 250))
+
+        if ball.rect.x >= 700:
+            window.blit(lose_right, (250, 250))
+
 
     for e in event.get():
         if e.type == QUIT:
